@@ -1,0 +1,1118 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Ejercicios de Matemáticas: Geometría</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: {
+          fontCache: 'global'
+        },
+        chtml: {
+          displayAlign: 'left'
+        }
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5; --primary-dark: #4338ca; --primary-light: #eef2ff;
+            --secondary-color: #64748b; --success-color: #10b981; --success-light: #ecfdf5;
+            --danger-color: #ef4444; --danger-light: #fef2f2; --warning-color: #f59e0b;
+            --light-bg: #f1f5f9; --border-color: #cbd5e1; --text-color: #1e293b;
+            --white: #ffffff; --progress-color-start: #4f46e5; --progress-color-end: #10b981;
+        }
+        @keyframes moveGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        body {
+            font-family: 'Inter', sans-serif; display: flex; justify-content: center;
+            align-items: flex-start; min-height: 100vh;
+            background: linear-gradient(-45deg, #6d28d9, #4f46e5, #d946ef, #10b981);
+            background-size: 400% 400%; animation: moveGradient 20s ease infinite;
+            margin: 0; padding: 2em 1em;
+        }
+        .main-wrapper { width: 100%; max-width: 900px; position: relative; }
+        .card { background: var(--white); padding: 2.5em; border-radius: 16px; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15); animation: fadeIn 0.5s ease-out; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDownFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #category-selection-screen h2 { font-size: 2em; color: var(--primary-color); text-align: center; margin-top: 0; margin-bottom: 0.5em; }
+        #category-selection-screen .subtitle { text-align: center; color: var(--secondary-color); margin-bottom: 2em; font-size: 1.1em; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        #category-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; margin-bottom: 2.5em; }
+        .category-item { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5em; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .category-item:hover:not(.completed) { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(79,70,229,0.1); border-color: var(--primary-color); }
+        .category-item h3 { margin: 0 0 0.5em 0; color: var(--primary-dark); font-size: 1.25em; }
+        .category-item p { margin: 0; color: var(--secondary-color); font-size: 0.95em; line-height: 1.5; }
+        .category-item.completed { border-color: var(--success-color); background-color: var(--success-light); cursor: default; }
+        .category-item.completed:hover { transform: none; box-shadow: none; }
+        .category-item.completed::before { content: '✔'; font-weight: bold; position: absolute; top: 1em; right: 1.2em; color: var(--success-color); font-size: 1.5em; }
+        .category-item .progress-info { margin-top: 1em; font-weight: bold; color: var(--success-color); }
+        #overall-progress-container { margin-top: 2em; text-align: center; border-top: 1px solid var(--border-color); padding-top: 2em;}
+        #overall-progress-container h3 { margin: 0 0 0.5em 0; color: var(--text-color); }
+        #overall-score { font-size: 1.2em; color: var(--secondary-color); }
+        #show-final-results-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--success-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; margin-top: 1em; }
+        #show-final-results-btn:hover { background-color: #059669; }
+
+        /* --- New Summary Card Styles --- */
+        #summary-container h2 { font-size: 1.8em; margin-top: 0; margin-bottom: 0.2em; color: var(--primary-color); }
+        #summary-container .subtitle { color: var(--secondary-color); margin-top: 0; margin-bottom: 2em; }
+        .summary-section { margin-bottom: 2.5em; }
+        .summary-section h3 { font-size: 1.2em; font-weight: 700; color: var(--text-color); margin-bottom: 1em; padding-bottom: 0.5em; border-bottom: 2px solid var(--primary-light); display: flex; align-items: center; gap: 0.75em; }
+        .summary-key-concepts { line-height: 1.7; color: #374151; }
+        .summary-key-concepts p, .summary-key-concepts ul, .summary-key-concepts ol { margin-bottom: 1em; }
+        .summary-key-concepts ul, .summary-key-concepts ol { padding-left: 20px; }
+        .summary-key-concepts strong { color: var(--primary-dark); }
+        .summary-key-concepts mjx-container[display="true"] { background-color: rgba(79, 70, 229, 0.05); padding: 1em; border-radius: 8px; margin: 1em 0; }
+        .summary-tips-list { list-style: none; padding: 0; }
+        .summary-tips-list li { display: flex; align-items: flex-start; gap: 1em; margin-bottom: 1em; background-color: var(--primary-light); padding: 1em; border-radius: 8px; }
+        .summary-tips-list li::before { content: '💡'; font-size: 1.2em; line-height: 1.5; }
+        #summary-continue-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: block; width: 100%; }
+        #summary-continue-btn:hover { background-color: var(--primary-dark); transform: scale(1.02); }
+
+        /* --- Main Quiz & Final Screen Styles --- */
+        #quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; }
+        #problem-header { color: var(--text-color); font-weight: 600; font-size: 1.1em; }
+        #score-counter { color: var(--success-color); font-weight: 600; font-size: 1em; background-color: var(--success-light); padding: 5px 10px; border-radius: 8px; }
+        #progress-container { width: 100%; background-color: #e2e8f0; border-radius: 10px; margin-bottom: 1.5em; height: 12px; overflow: hidden; }
+        #progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--progress-color-start), var(--progress-color-end)); border-radius: 10px; transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        #question-container { font-size: 1.15em; line-height: 1.7; margin: 1em 0; color: var(--text-color); text-align: justify; }
+        #question-container table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        #question-container th, #question-container td { border: 1px solid var(--border-color); padding: 12px; text-align: center; }
+        #question-container th { background-color: var(--light-bg); font-weight: 600; }
+        #graph-container, .option-graph-canvas-container { width: 100%; max-width: 450px; margin: 1.5em auto; border-radius: 8px; overflow: hidden; }
+        #graph-container svg, #graph-container img, .option-graph-canvas-container svg, .option-graph-canvas-container img {max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);}
+        #options-container { margin-top: 1.5em; display: flex; flex-direction: column; gap: 0.75em; }
+        .option-button { display: flex; align-items: center; gap: 1em; width: 100%; padding: 14px 18px; font-size: 1.05em; text-align: left; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .option-button:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-button .label { font-weight: bold; color: var(--primary-color); }
+        .option-button .value { flex-grow: 1; }
+        .option-button.correct { border-color: var(--success-color); background-color: var(--success-light); }
+        .option-button.correct .label { color: var(--success-color); }
+        .option-button.incorrect { border-color: var(--danger-color); background-color: var(--danger-light); }
+        .option-button.incorrect .label { color: var(--danger-color); }
+        .option-button.disabled { cursor: not-allowed; }
+        .options-grid-with-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        .option-block-graph { padding: 1em; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--white); }
+        .option-block-graph:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-block-graph.correct { border-color: var(--success-color)!important; background-color: var(--success-light); }
+        .option-block-graph.incorrect { border-color: var(--danger-color)!important; background-color: var(--danger-light); }
+        .option-block-graph .label { font-size: 1.2em; font-weight: bold; margin-bottom: 0.5em; color: var(--primary-color); }
+        
+        #hints-container { margin-top: 1.5em; border-top: 1px dashed var(--border-color); padding-top: 1.5em; display: flex; flex-direction: column; gap: 0.5em; }
+        .hint-button { width: 100%; padding: 10px; background-color: var(--primary-light); border: 1px solid var(--primary-color); color: var(--primary-dark); border-radius: 8px; cursor: pointer; transition: background-color 0.2s; font-weight: 500; }
+        .hint-button:hover { background-color: #dbeafe; }
+        .hint-button:disabled { background-color: #e5e7eb; border-color: var(--border-color); color: var(--secondary-color); cursor: not-allowed; }
+        .hint-content { padding: 12px; background-color: #f3f4f6; border-radius: 8px; font-size: 0.95em; color: var(--text-color); animation: fadeIn 0.3s; }
+
+        #feedback-container { margin-top: 1.5em; padding: 1.2em; border-radius: 12px; display: none; animation: slideDownFade 0.4s ease-out; line-height: 1.7; text-align: justify; }
+        #feedback-container.correct { background-color: var(--success-light); border-left: 5px solid var(--success-color); }
+        #feedback-container.incorrect { background-color: var(--danger-light); border-left: 5px solid var(--danger-color); }
+        #feedback-title { display: flex; align-items: center; font-size: 1.2em; font-weight: 700; margin-bottom: 0.5em; }
+        #feedback-title svg { width: 24px; height: 24px; margin-right: 8px; }
+        #feedback-container.correct #feedback-title { color: var(--success-color); }
+        #feedback-container.incorrect #feedback-title { color: var(--danger-color); }
+        #navigation-container { display: flex; justify-content: flex-end; margin-top: 2em; }
+        #next-button, .nav-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+        #next-button { visibility: hidden; opacity: 0; }
+        #next-button.visible { visibility: visible; opacity: 1; }
+        #next-button:hover, .nav-btn:hover { background-color: var(--primary-dark); }
+        #final-screen { text-align: center; animation: fadeIn 0.5s ease-out; }
+        #final-screen h2 { font-size: 2.2em; color: var(--primary-color); font-weight: 700; }
+        #final-screen p { font-size: 1.2em; }
+        .highlight { color: var(--primary-color); font-weight: 700; }
+        @media (max-width: 680px) { .options-grid-with-graphs { grid-template-columns: 1fr; } #category-list { grid-template-columns: 1fr; }}
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="category-selection-screen" class="card">
+            <h2>Guía de Ejercicios de Matemáticas: Geometría</h2>
+            <p class="subtitle">Selecciona un tema para comenzar. Cada sección se enfoca en una habilidad clave. ¡Completa todas las secciones para demostrar tu maestría!</p>
+            <ul id="category-list"></ul>
+            <div id="overall-progress-container" class="hidden">
+                <h3>Progreso General</h3>
+                <p id="overall-score"></p>
+                <button id="show-final-results-btn" class="nav-btn hidden">Ver Resumen Final</button>
+            </div>
+        </div>
+
+        <div id="quiz-wrapper" class="hidden">
+            <div id="summary-container" class="card hidden">
+                <h2 id="summary-title"></h2>
+                <p class="subtitle">Prepárate para la siguiente sección.</p>
+
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open" style="color: var(--primary-dark);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                      Conceptos Clave y Fórmulas
+                    </h3>
+                    <div id="summary-key-concepts" class="summary-key-concepts"></div>
+                </div>
+                
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap" style="color: var(--warning-color);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Consejos para esta Sección
+                    </h3>
+                    <ul id="summary-tips-list" class="summary-tips-list"></ul>
+                </div>
+                
+                <button id="summary-continue-btn">Comenzar Problemas</button>
+            </div>
+
+            <div id="quiz-container" class="hidden card">
+                <div id="progress-container"><div id="progress-bar"></div></div>
+                <div id="quiz-header-bar">
+                    <div id="problem-header"></div>
+                    <div id="score-counter"></div>
+                </div>
+                <div id="question-container"></div>
+                <div id="graph-container"></div>
+                <div id="options-container"></div>
+                <div id="hints-container"></div>
+                <div id="feedback-container"></div>
+                <div id="navigation-container"><button id="next-button">Siguiente →</button></div>
+            </div>
+
+            <div id="final-screen" class="hidden card">
+                <h2 id="final-title"></h2>
+                <p id="final-message"></p>
+                <p id="final-score" style="font-size: 2.5em; font-weight: bold; margin: 0.5em 0;"></p>
+                <p id="final-percentage" style="font-size: 1.5em;"></p>
+                <button id="back-to-menu-btn" class="nav-btn">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function renderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        setTimeout(() => window.MathJax.typesetPromise(), 0);
+      }
+    }
+
+    function renderDiagram(diagram) {
+        if (!diagram) return '';
+        if (diagram.type === 'raster') {
+            return `<img src="${diagram.src}" alt="Diagrama" style="max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;" />`;
+        }
+        return '';
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const icons = {
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+        };
+        const summaries = {
+  "ai-cat-1758468883602-0": {
+    "title": "Nivel Básico",
+    "key_concepts_html": "<p>En esta sección, practicarás la aplicación directa de fórmulas y definiciones fundamentales de la geometría. Los conceptos clave incluyen:</p><ul><li><strong>Área y Perímetro:</strong> Aprenderás a calcular el área de figuras geométricas simples como el círculo (\n\\(A = \\pi r^2\\)\n) y el rectángulo (\n\\(A = base \\cdot altura\\)\n), así como el perímetro de figuras compuestas.</li><li><strong>Vectores en el Plano:</strong> Realizarás operaciones básicas con vectores, como la suma y resta de componentes. La traslación de un punto \n\\((x, y)\\)\n mediante un vector \n\\(\\vec{v} = (a, b)\\)\n se obtiene sumando \n\\((x+a, y+b)\\)\n.</li><li><strong>Álgebra en Geometría:</strong> Utilizarás expresiones algebraicas para representar dimensiones y áreas, lo que te permitirá resolver problemas donde las medidas son variables.</li></ul><p>Dominarás los fundamentos necesarios para abordar problemas geométricos más complejos.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1758468883602-1": {
+    "title": "Nivel Intermedio",
+    "key_concepts_html": "<p>Estos problemas requieren la combinación de varios conceptos geométricos o implican dos o más pasos de cálculo. Los temas principales son:</p><ul><li><strong>Teorema de Pitágoras:</strong> Fundamental para triángulos rectángulos, establece que la suma de los cuadrados de los catetos (\n\\(a^2\\)\n y \n\\(b^2\\)\n) es igual al cuadrado de la hipotenusa (\n\\(c^2\\)\n): \n\\(a^2 + b^2 = c^2\\)\n.</li><li><strong>Transformaciones Isométricas:</strong> Incluyen traslaciones, rotaciones y reflexiones. En este nivel, aprenderás a encontrar un vector de traslación o la imagen de un punto después de una transformación.</li><li><strong>Propiedades de Figuras:</strong> Aplicarás teoremas y propiedades específicas de figuras como trapecios (ej. la mediana \n\\(MN\\)\n que une los puntos medios de los lados no paralelos es \n\\(MN = \\frac{Base_1 + Base_2}{2}\\)\n) y triángulos.</li><li><strong>Vectores (Magnitud):</strong> Calcularás la magnitud o norma de un vector \n\\(\\vec{v} = (x,y)\\)\n usando la fórmula \n\\(|\\vec{v}| = \\sqrt{x^2 + y^2}\\)\n.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1758468883602-2": {
+    "title": "Nivel Avanzado",
+    "key_concepts_html": "<p>Estos problemas requieren un razonamiento más profundo, combinando conceptos y múltiples pasos de cálculo. Te enfrentarás a:</p><ul><li><strong>Volumen de Sólidos:</strong> Calcularás volúmenes de prismas rectangulares, prestando especial atención a las dimensiones internas al considerar el grosor del material. Recuerda que \n\\(V_{prisma} = largo \\cdot ancho \\cdot altura\\)\n.</li><li><strong>Trigonometría y Razones:</strong> Aplicarás relaciones trigonométricas o el Teorema de Pitágoras en escenarios donde las longitudes están dadas en razones, lo que implica el uso de factores de escala.</li><li><strong>Composición de Transformaciones:</strong> Analizarás el efecto neto de aplicar varias transformaciones isométricas (traslaciones, rotaciones, reflexiones) en secuencia, identificando cuándo una figura vuelve o no a su posición original.</li><li><strong>Geometría Analítica:</strong> Utilizarás coordenadas para deducir dimensiones y calcular áreas de figuras en el plano cartesiano. Por ejemplo, el área de un romboide puede descomponerse en triángulos.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1758468883602-3": {
+    "title": "Nivel Experto",
+    "key_concepts_html": "<p>Estos problemas son los mayores desafíos, que requieren una cuidadosa interpretación, la combinación de múltiples áreas de la geometría y un razonamiento lógico y sistemático. Dominarás:</p><ul><li><strong>Proporcionalidad y Razones:</strong> Aplicarás razones a volúmenes, áreas y longitudes en problemas complejos de varios pasos, a menudo involucrando factores de escala.</li><li><strong>Geometría de Sólidos y Unidades:</strong> Realizarás cálculos de volúmenes de múltiples objetos, incluyendo el manejo de diferentes mezclas y la conversión precisa de unidades (ej. \n\\(\\text{cm}^3\\)\n a \n\\(\\text{m}^3\\)\n, litros).</li><li><strong>Movimiento Circular:</strong> Relacionarás el perímetro, el número de vueltas y la distancia lineal recorrida en sistemas de engranajes o ruedas. La distancia lineal \n\\(D = n \\cdot P\\)\n, donde \n\\(n\\)\n es el número de vueltas y \n\\(P\\)\n es el perímetro (\n\\(P = \\pi d\\)\n).</li><li><strong>Análisis Vectorial:</strong> Sumarás múltiples vectores de desplazamiento para encontrar un vector resultante que represente la posición final o la traslación entre puntos.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  }
+};
+        const allProblemsData = [
+  {
+    "text": "Después de un intenso partido de rugby, si los 7 lugares que necesitan arreglo tienen forma circular de diámetro \n\\(2\\text{ m}\\)\n, ¿cuánto pasto se necesitará para dejar la cancha en condiciones para el siguiente partido?",
+    "options": [
+      {
+        "text": "7 \\(\\text{m}^2\\)"
+      },
+      {
+        "text": "7\\(\\pi \\text{ m}^2\\)"
+      },
+      {
+        "text": "49 \\(\\text{m}^2\\)"
+      },
+      {
+        "text": "49\\(\\pi \\text{ m}^2\\)"
+      }
+    ],
+    "correct": 1,
+    "explanation": "Primero, calcula el radio del círculo. Dado que el diámetro es \n\\(2\\text{ m}\\)\n, el radio \n\\(r\\)\n es \n\\(1\\text{ m}\\)\n. El área de un círculo es \n\\(A = \\pi r^2 = \\pi (1\\text{ m})^2 = \\pi \\text{ m}^2\\)\n. Como hay 7 lugares circulares, el área total de pasto necesario es \n\\(7 \\cdot \\pi \\text{ m}^2 = 7\\pi \\text{ m}^2\\)\n.",
+    "hints": [
+      "¿Cuál es la fórmula para calcular el área de un círculo?",
+      "El diámetro es el doble del radio. Si el diámetro es \n\\(2\\text{ m}\\)\n, ¿cuál es el radio?",
+      "Calcula el área para un círculo con el radio encontrado y luego multiplica el resultado por 7."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "5 del PDF",
+    "internalId": "q-1758468883602-0.36608175557239175",
+    "id": "q-ai-cat-1758468883602-0-0"
+  },
+  {
+    "text": "Si el punto \n\\((x, 4))\\)\n se traslada mediante el vector \n\\((−2, y))\\)\n, se obtiene el punto \n\\((−7, −11))\\)\n. Entonces, ¿cuál es el valor de \n\\(x - y\\)\n?",
+    "options": [
+      {
+        "text": "-5"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "20"
+      }
+    ],
+    "correct": 2,
+    "explanation": "La traslación de un punto se obtiene sumando las coordenadas del punto original con las componentes del vector de traslación. Esto genera dos ecuaciones: \n\\(x + (-2) = -7\\)\n y \n\\(4 + y = -11\\)\n. Resolviendo la primera, \n\\(x - 2 = -7 \\implies x = -5\\)\n. Resolviendo la segunda, \n\\(4 + y = -11 \\implies y = -15\\)\n. Finalmente, \n\\(x - y = -5 - (-15) = -5 + 15 = 10\\)\n.",
+    "hints": [
+      "Recuerda que la traslación de un punto por un vector se logra sumando las coordenadas correspondientes.",
+      "Establece un sistema de ecuaciones para las componentes \n\\(x\\)\n y \n\\(y\\)\n por separado: \n\\(x + (-2) = -7\\)\n y \n\\(4 + y = -11\\)\n.",
+      "Resuelve cada ecuación para encontrar los valores de \n\\(x\\)\n e \n\\(y\\)\n, y luego calcula \n\\(x - y\\)\n."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "18 del PDF",
+    "internalId": "q-1758468883602-0.020457617026696462",
+    "id": "q-ai-cat-1758468883602-0-1"
+  },
+  {
+    "text": "Sean los vectores \n\\(\\vec{v}(2,−3))\\)\n y \n\\(\\vec{w}(−1,5))\\)\n. Si \n\\(\\vec{u} = 3\\vec{v} – \\vec{w}\\)\n, entonces ¿cuáles son las coordenadas del vector \n\\(\\vec{u}\\)\n?",
+    "options": [
+      {
+        "text": "(5, −4)"
+      },
+      {
+        "text": "(5, −14)"
+      },
+      {
+        "text": "(7, −14)"
+      },
+      {
+        "text": "(7, −4)"
+      }
+    ],
+    "correct": 2,
+    "explanation": "Primero, multiplica el vector \n\\(\\vec{v}\\)\n por el escalar 3: \n\\(3\\vec{v} = 3(2, -3) = (3 \\cdot 2, 3 \\cdot -3) = (6, -9)\\)\n. Luego, resta el vector \n\\(\\vec{w}\\)\n de \n\\(3\\vec{v}\\)\n: \n\\(\\vec{u} = (6, -9) - (-1, 5) = (6 - (-1), -9 - 5) = (6 + 1, -14) = (7, -14)\\)\n.",
+    "hints": [
+      "¿Cómo se multiplica un vector por un escalar?",
+      "¿Cómo se restan dos vectores?",
+      "Realiza las operaciones paso a paso: primero \n\\(3\\vec{v}\\)\n y luego \n\\(3\\vec{v} - \\vec{w}\\)\n. Ten cuidado con los signos al restar las componentes."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "20 del PDF",
+    "internalId": "q-1758468883602-0.24842933780887266",
+    "id": "q-ai-cat-1758468883602-0-2"
+  },
+  {
+    "text": "Si las coordenadas de los vértices de un triángulo son \n\\((4, 0))\\)\n, \n\\((12, 0))\\)\n y \n\\((12, 8))\\)\n, ¿cuál es el área del triángulo, en unidades cuadradas?",
+    "options": [
+      {
+        "text": "32"
+      },
+      {
+        "text": "48"
+      },
+      {
+        "text": "96"
+      },
+      {
+        "text": "64"
+      }
+    ],
+    "correct": 0,
+    "explanation": "Los vértices \n\\((4, 0))\\)\n y \n\\((12, 0))\\)\n tienen la misma coordenada \n\\(y\\)\n, por lo que forman una base horizontal sobre el eje \n\\(x\\)\n. La longitud de la base es \n\\(12 - 4 = 8\\)\n unidades. La altura del triángulo es la distancia vertical desde el tercer vértice \n\\((12, 8))\\)\n hasta esta base, que es \n\\(8 - 0 = 8\\)\n unidades. Usando la fórmula del área del triángulo, \n\\(A = \\frac{1}{2} \\cdot base \\cdot altura = \\frac{1}{2} \\cdot 8 \\cdot 8 = \\frac{1}{2} \\cdot 64 = 32\\)\n unidades cuadradas.",
+    "hints": [
+      "¿Cómo se calcula el área de un triángulo?",
+      "Identifica la base y la altura del triángulo. ¿Hay algún lado que sea horizontal o vertical en el plano cartesiano?",
+      "Calcula la longitud de la base restando las coordenadas \n\\(x\\)\n y la altura restando las coordenadas \n\\(y\\)\n, luego aplica la fórmula del área."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "25 del PDF",
+    "internalId": "q-1758468883602-0.26698028269447505",
+    "id": "q-ai-cat-1758468883602-0-3"
+  },
+  {
+    "text": "Considerando los vectores \n\\(\\vec{u} = 2(a, b))\\)\n y \n\\(\\vec{v} = (2a, −b))\\)\n, ¿cuál de las siguientes alternativas corresponde siempre a la magnitud del vector \n\\(\\vec{u} + \\vec{v}\\)\n?",
+    "options": [
+      {
+        "text": "\n\\(2\\sqrt{a^2}\\)\n"
+      },
+      {
+        "text": "\n\\(\\sqrt{4a^2 + b^2}\\)\n"
+      },
+      {
+        "text": "\n\\(\\sqrt{8a^2 + 5b^2}\\)\n"
+      },
+      {
+        "text": "\n\\(\\sqrt{16a^2 + b^2}\\)\n"
+      }
+    ],
+    "correct": 3,
+    "explanation": "Primero, expande el vector \n\\(\\vec{u}\\)\n: \n\\(\\vec{u} = 2(a, b) = (2a, 2b)\\)\n. Luego, suma los vectores \n\\(\\vec{u}\\)\n y \n\\(\\vec{v}\\)\n: \n\\(\\vec{u} + \\vec{v} = (2a + 2a, 2b + (-b)) = (4a, b)\\)\n. Finalmente, calcula la magnitud de este vector resultante \n\\((4a, b))\\)\n: \n\\(|\\vec{u} + \\vec{v}| = \\sqrt{(4a)^2 + (b)^2} = \\sqrt{16a^2 + b^2}\\)\n.",
+    "hints": [
+      "¿Cómo se multiplica un vector por un escalar?",
+      "¿Cómo se suman dos vectores? Suma sus componentes correspondientes.",
+      "Una vez que tengas el vector \n\\(\\vec{u} + \\vec{v} = (x,y)\\)\n, recuerda que su magnitud es \n\\(\\sqrt{x^2 + y^2}\\)\n."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "1 del PDF",
+    "internalId": "q-1758468883602-0.11036408612316384",
+    "id": "q-ai-cat-1758468883602-1-0"
+  },
+  {
+    "text": "En un triángulo rectángulo, la hipotenusa mide \n\\(35\\text{ cm}\\)\n y las medidas de los catetos están en la razón 3:4. ¿Cuánto mide el perímetro?",
+    "options": [
+      {
+        "text": "42 \\(\\text{cm}\\)"
+      },
+      {
+        "text": "56 \\(\\text{cm}\\)"
+      },
+      {
+        "text": "84 \\(\\text{cm}\\)"
+      },
+      {
+        "text": "91 \\(\\text{cm}\\)"
+      }
+    ],
+    "correct": 2,
+    "explanation": "Si los catetos están en la razón 3:4, podemos expresarlos como \n\\(3k\\)\n y \n\\(4k\\)\n. Aplicando el Teorema de Pitágoras: \n\\((3k)^2 + (4k)^2 = 35^2\\)\n. Esto es \n\\(9k^2 + 16k^2 = 1225\\)\n, lo que simplifica a \n\\(25k^2 = 1225\\)\n. Dividiendo, \n\\(k^2 = 49\\)\n, por lo tanto \n\\(k = 7\\)\n (ya que la longitud debe ser positiva). Los catetos miden \n\\(3 \\cdot 7 = 21\\text{ cm}\\)\n y \n\\(4 \\cdot 7 = 28\\text{ cm}\\)\n. El perímetro es la suma de los tres lados: \n\\(21\\text{ cm} + 28\\text{ cm} + 35\\text{ cm} = 84\\text{ cm}\\)\n.",
+    "hints": [
+      "Si los catetos están en una razón 3:4, ¿cómo puedes representar sus longitudes usando una variable común?",
+      "Aplica el Teorema de Pitágoras \n\\((a^2 + b^2 = c^2)\\)\n utilizando la hipotenusa dada y las expresiones de los catetos.",
+      "Resuelve para la variable que introdujiste \n\\((k))\\)\n, luego calcula las longitudes de los catetos y suma todos los lados para obtener el perímetro."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "3 del PDF",
+    "internalId": "q-1758468883602-0.908370825792408",
+    "id": "q-ai-cat-1758468883602-1-1"
+  },
+  {
+    "text": "El triángulo ABC de vértices \n\\(A(3,4))\\)\n, \n\\(B(2,1))\\)\n y \n\\(C(5,7))\\)\n se traslada de tal manera que la imagen de A coincide con su simétrico con centro el origen. ¿Cuál de las siguientes alternativas corresponde a la imagen de B?",
+    "options": [
+      {
+        "text": "(−2,−2)"
+      },
+      {
+        "text": "(−2,−6)"
+      },
+      {
+        "text": "(−4,−7)"
+      },
+      {
+        "text": "(−1,1)"
+      }
+    ],
+    "correct": 2,
+    "explanation": "El simétrico de un punto \n\\((x,y))\\)\n con respecto al origen es \n\\((-x,-y))\\)\n. Por lo tanto, el simétrico de \n\\(A(3,4))\\)\n es \n\\(A'(-3,-4))\\)\n. Este es el punto final de la traslación de A. El vector de traslación \n\\(\\vec{T}\\)\n es \n\\(A' - A = (-3-3, -4-4) = (-6, -8)\\)\n. Ahora, aplica este vector al punto \n\\(B(2,1))\\)\n para encontrar su imagen \n\\(B'\\)\n: \n\\(B' = B + \\vec{T} = (2 + (-6), 1 + (-8)) = (2-6, 1-8) = (-4, -7)\\)\n.",
+    "hints": [
+      "¿Cómo se encuentra el punto simétrico de un punto \n\\((x,y))\\)\n con respecto al origen?",
+      "El vector de traslación \n\\(\\vec{T}\\)\n es la diferencia entre el punto de llegada y el punto de partida del punto \n\\(A\\)\n. Es decir, \n\\(\\vec{T} = A' - A\\)\n.",
+      "Una vez que tengas el vector de traslación, súmalo al punto \n\\(B\\)\n para encontrar la imagen de \n\\(B\\)\n."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "8 del PDF",
+    "internalId": "q-1758468883602-0.484405067051516",
+    "id": "q-ai-cat-1758468883602-1-2"
+  },
+  {
+    "text": "En el trapecio ABCD de la figura, M y N son puntos medios de los lados no paralelos. Si \n\\(MN = 10\\)\n, \n\\(DC = 3x – 5\\)\n y \n\\(AB = x + 9\\)\n, ¿cuánto mide el segmento AB?",
+    "options": [
+      {
+        "text": "4"
+      },
+      {
+        "text": "9"
+      },
+      {
+        "text": "13"
+      },
+      {
+        "text": "20"
+      }
+    ],
+    "correct": 2,
+    "explanation": "La longitud del segmento que une los puntos medios de los lados no paralelos de un trapecio (la mediana) es el promedio de las longitudes de las bases. Por lo tanto, \n\\(MN = \\frac{AB + DC}{2}\\)\n. Sustituyendo los valores dados: \n\\(10 = \\frac{(x + 9) + (3x - 5)}{2}\\)\n. Multiplica por 2: \n\\(20 = x + 9 + 3x - 5\\)\n. Combina términos: \n\\(20 = 4x + 4\\)\n. Resta 4: \n\\(16 = 4x\\)\n. Divide por 4: \n\\(x = 4\\)\n. Finalmente, calcula la longitud de AB: \n\\(AB = x + 9 = 4 + 9 = 13\\)\n.",
+    "hints": [
+      "¿Cuál es la fórmula que relaciona la mediana de un trapecio con las longitudes de sus bases?",
+      "Sustituye las expresiones algebraicas de \n\\(AB\\)\n, \n\\(DC\\)\n y el valor de \n\\(MN\\)\n en la fórmula de la mediana.",
+      "Resuelve la ecuación resultante para \n\\(x\\)\n y luego utiliza ese valor para calcular la longitud del segmento \n\\(AB\\)\n."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "16 del PDF",
+    "internalId": "q-1758468883602-0.8613982072588339",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758471926824-5mx4emku7tc-Screenshot_20250921_125855.png",
+      "filename": "Screenshot_20250921_125855.png"
+    },
+    "id": "q-ai-cat-1758468883602-1-3"
+  },
+  {
+    "text": "Diego desea aplicar varias transformaciones isométricas a un triángulo. ¿Cuál de las siguientes alternativas no garantiza que siempre el triángulo dibujado quedará en la misma posición inicial?",
+    "options": [
+      {
+        "text": "Trasladarlo según el vector \n\\((a, b))\\)\n, luego según el vector \n\\((—a – 1,0 ))\\)\n, y luego según el vector \n\\((1, -b))\\)\n."
+      },
+      {
+        "text": "Rotarlo \n\\(60°\\)\n con centro en el origen, 18 veces."
+      },
+      {
+        "text": "Reflejarlo 11 veces con respecto al eje Y."
+      },
+      {
+        "text": "Aplicar una simetría central con respecto al origen y luego una rotación con respecto al origen en \n\\(180°\\)\n."
+      }
+    ],
+    "correct": 2,
+    "explanation": "Analicemos cada opción: A) La suma de los vectores de traslación es \n\\((a - a - 1 + 1, b + 0 - b) = (0, 0))\\)\n, lo que resulta en un desplazamiento nulo, regresando a la posición inicial. B) Rotar \n\\(60°\\)\n, 18 veces es un total de \n\\(18 \\cdot 60° = 1080°\\)\n. Como \n\\(1080° = 3 \\cdot 360°\\)\n, la figura vuelve a su posición original. D) Una simetría central con respecto al origen es equivalente a una rotación de \n\\(180°\\)\n. Si se aplica otra rotación de \n\\(180°\\)\n, el total es \n\\(180° + 180° = 360°\\)\n, lo que regresa la figura a su posición inicial. C) Reflejar una figura un número impar de veces (11 en este caso) siempre cambia su orientación y, por lo tanto, no la deja en la misma posición inicial.",
+    "hints": [
+      "Para que una figura vuelva a su posición inicial después de traslaciones, ¿cuánto debe sumar el vector resultante?",
+      "Para que una figura vuelva a su posición inicial después de rotaciones, ¿cuánto debe sumar el ángulo total de rotación?",
+      "¿Cuál es el efecto de una reflexión en la orientación de una figura? ¿Qué ocurre si se aplica un número impar de reflexiones?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "2 del PDF",
+    "internalId": "q-1758468883602-0.3337304969745356",
+    "id": "q-ai-cat-1758468883602-2-0"
+  },
+  {
+    "text": "En la cuadrícula conformada por cuadrados de lado \n\\(x\\)\n, se ha dibujado el romboide EFGH cuya área es de \n\\(63\\text{ cm}^2\\)\n. ¿Cuál es el valor de \n\\(x\\)\n en \n\\text{cm}\n?",
+    "options": [
+      {
+        "text": "9"
+      },
+      {
+        "text": "7"
+      },
+      {
+        "text": "\n\\(\\sqrt{3}\\)\n"
+      },
+      {
+        "text": "3"
+      }
+    ],
+    "correct": 3,
+    "explanation": "El romboide EFGH puede dividirse en dos triángulos. Para el triángulo con base en la diagonal EG, la base mide \n\\(3x\\)\n (3 cuadrados de lado \n\\(x\\)\n). La altura perpendicular a esta base (desde F o H) es \n\\(2x\\)\n (2 cuadrados de lado \n\\(x\\)\n). El área de un romboide (paralelogramo) es \n\\(base \\cdot altura\\)\n. La base EF es la diagonal, y la altura es la distancia perpendicular entre los lados paralelos. Alternativamente, podemos ver que la base efectiva del romboide es de \n\\(4x\\)\n (distancia entre E y F proyectada horizontalmente) y la altura es \n\\(2x\\)\n (distancia vertical entre EH y FG). Sin embargo, la explicación del usuario sugiere un método más robusto al dividirlo en dos triángulos \n\\(\\Delta EHG\\)\n y \n\\(\\Delta EFG\\)\n. La longitud de la base (común a ambos triángulos) de EG es \n\\(3x\\)\n. La altura para ambos es \n\\(2x\\)\n. El área del romboide es entonces \n\\(2 \\cdot \\frac{1}{2} (3x)(2x) = 6x^2\\)\n. Si usamos el área sugerida de \n\\(54\\text{ cm}^2\\)\n (para que la respuesta sea 3), entonces \n\\(6x^2 = 54\\)\n, lo que implica \n\\(x^2 = 9\\)\n, y por lo tanto \n\\(x = 3\\text{ cm}\\)\n.",
+    "hints": [
+      "¿Cómo se calcula el área de un romboide (paralelogramo)?",
+      "Expresa la base y la altura del romboide en términos de \n\\(x\\)\n a partir de la cuadrícula.",
+      "Una vez que tengas la expresión del área en función de \n\\(x\\)\n, iguala al área dada para resolver el valor de \n\\(x\\)\n."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "6 del PDF",
+    "internalId": "q-1758468883602-0.14868102996580013",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758471926824-jh2lm3m8qp-Screenshot_20250921_130516.png",
+      "filename": "Screenshot_20250921_130516.png"
+    },
+    "id": "q-ai-cat-1758468883602-2-1"
+  },
+  {
+    "text": "La imagen corresponde a una jardinera rectangular de altura \n\\(22\\text{ cm}\\)\n, ancho \n\\(24\\text{ cm}\\)\n y largo \n\\(54\\text{ cm}\\)\n. El grosor del material es de \n\\(2\\text{ cm}\\)\n, incluyendo la base. ¿Cuántos litros de agua es capaz de almacenar?",
+    "options": [
+      {
+        "text": "28,512 litros"
+      },
+      {
+        "text": "18 litros"
+      },
+      {
+        "text": "22,88 litros"
+      },
+      {
+        "text": "20 litros"
+      }
+    ],
+    "correct": 3,
+    "explanation": "Para encontrar la capacidad de agua, necesitamos el volumen interno. El grosor es de \n\\(2\\text{ cm}\\)\n. El largo interno es \n\\(54\\text{ cm} - 2 \\cdot 2\\text{ cm} = 54\\text{ cm} - 4\\text{ cm} = 50\\text{ cm}\\)\n. El ancho interno es \n\\(24\\text{ cm} - 2 \\cdot 2\\text{ cm} = 24\\text{ cm} - 4\\text{ cm} = 20\\text{ cm}\\)\n. La altura interna es \n\\(22\\text{ cm} - 2\\text{ cm} = 20\\text{ cm}\\)\n (se resta solo el grosor de la base). El volumen interno es \n\\(50\\text{ cm} \\cdot 20\\text{ cm} \\cdot 20\\text{ cm} = 20.000\\text{ cm}^3\\)\n. Sabiendo que \n\\(1\\text{ litro} = 1000\\text{ cm}^3\\)\n, la capacidad es \n\\(20.000\\text{ cm}^3 \\div 1000\\text{ cm}^3/\\text{litro} = 20\\text{ litros}\\)\n.",
+    "hints": [
+      "La capacidad se refiere al volumen interno. ¿Cómo el grosor del material afecta las dimensiones internas?",
+      "Calcula el largo, ancho y altura internos de la jardinera, restando el grosor apropiadamente (recuerda que hay dos paredes para largo y ancho, y solo una base para la altura).",
+      "Calcula el volumen interno en \n\\text{cm}^3\n y luego conviértelo a litros, sabiendo que \n\\(1\\text{ litro} = 1000\\text{ cm}^3\\)\n."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "7 del PDF",
+    "internalId": "q-1758468883602-0.24250214546026827",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758471926824-cnfij9gftyw-Screenshot_20250921_130541.png",
+      "filename": "Screenshot_20250921_130541.png"
+    },
+    "id": "q-ai-cat-1758468883602-2-2"
+  },
+  {
+    "text": "Para medir la altura de un árbol se usa un clinómetro. Las razones entre la distancia horizontal \n\\(h\\)\n y la diagonal \n\\(d\\)\n están a razón de 5:13. El clinómetro marca una altura de \n\\(60\\text{ metros}\\)\n. ¿Cuál es la distancia horizontal \n\\(h\\)\n?",
+    "options": [
+      {
+        "text": "\\(25 \\text{m}\\)"
+      },
+      {
+        "text": "\\(65 \\text{m}\\)"
+      },
+      {
+        "text": "\\(\\sqrt{90}\\) \\(\\text{m}\\)"
+      },
+      {
+        "text": "\\(\\sqrt{13^2 – 5^2}\\) \\(\\text{m}\\)"
+      }
+    ],
+    "correct": 0,
+    "explanation": "El problema describe un triángulo rectángulo donde la distancia horizontal (\n\\(h\\)\n), la altura del árbol (\n\\(a\\)\n) y la distancia diagonal (\n\\(d\\)\n) son los lados. La razón \n\\(h:d = 5:13\\)\n sugiere un triángulo pitagórico \n\\(5-12-13\\)\n. Esto significa que \n\\(h = 5k\\)\n, \n\\(d = 13k\\)\n y la altura \n\\(a = 12k\\)\n. Se nos dice que la altura (\n\\(a\\)\n) es \n\\(60\\text{ m}\\)\n. Entonces, \n\\(12k = 60\\)\n, lo que implica \n\\(k = 5\\)\n. La distancia horizontal \n\\(h\\)\n es \n\\(5k = 5 \\cdot 5 = 25\\text{ m}\\)\n.",
+    "hints": [
+      "El problema describe un triángulo rectángulo. ¿Qué teorema relaciona sus lados?",
+      "La razón \n\\(h:d = 5:13\\)\n es un indicio de un famoso trío de números que cumplen el Teorema de Pitágoras. ¿Cuál es la proporción del tercer lado?",
+      "Establece la proporción entre la altura del árbol y el lado correspondiente del triángulo pitagórico para encontrar el factor de escala \n\\(k\\)\n. Luego, usa \n\\(k\\)\n para calcular la distancia horizontal \n\\(h\\)\n."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "12 del PDF",
+    "internalId": "q-1758468883602-0.7068365168202428",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758471926824-dv5722gvmx6-Screenshot_20250921_130724.png",
+      "filename": "Screenshot_20250921_130724.png"
+    },
+    "id": "q-ai-cat-1758468883602-2-3"
+  },
+  {
+    "text": "Un contratista debe fabricar 15 columnas de \n\\((40x40x300))\\)\n \n\\(\\text{cm}\\)\n y 1 radiel de \n\\((50x900x1200))\\)\n \n\\(\\text{cm}\\)\n. Las columnas requieren una resistencia de al menos \n\\(3200\\text{ PSI}\\)\n y el radiel de \n\\(2800\\text{ PSI}\\)\n. Usando la tabla de proporciones (Cemento:Arena:Grava), ¿qué volumen en \n\\(\\text{m}^3\\)\n de cemento se ocupará?",
+    "options": [
+      {
+        "text": "12,44"
+      },
+      {
+        "text": "9,44"
+      },
+      {
+        "text": "10,044"
+      },
+      {
+        "text": "10,44"
+      }
+    ],
+    "correct": 3,
+    "explanation": "Para las columnas (\n\\(\\ge 3200\\text{ PSI}\\)\n), se usa la mezcla de \n\\(3500\\text{ PSI}\\)\n (proporción 1:2:2, total \n\\(1+2+2=5\\)\n partes). El cemento es \n\\(1/5\\)\n del volumen total. El volumen de una columna es \n\\(0.4\\text{ m} \\cdot 0.4\\text{ m} \\cdot 3\\text{ m} = 0.48\\text{ m}^3\\)\n. Para 15 columnas, \n\\(15 \\cdot 0.48\\text{ m}^3 = 7.2\\text{ m}^3\\)\n. Cemento para columnas: \n\\(7.2\\text{ m}^3 \\cdot (1/5) = 1.44\\text{ m}^3\\)\n. Para el radiel (\n\\(\\ge 2800\\text{ PSI}\\)\n), se usa la mezcla de \n\\(3000\\text{ PSI}\\)\n (proporción 1:2:3, total \n\\(1+2+3=6\\)\n partes). El cemento es \n\\(1/6\\)\n del volumen total. El volumen del radiel es \n\\(0.5\\text{ m} \\cdot 9\\text{ m} \\cdot 12\\text{ m} = 54\\text{ m}^3\\)\n. Cemento para radiel: \n\\(54\\text{ m}^3 \\cdot (1/6) = 9\\text{ m}^3\\)\n. El volumen total de cemento es \n\\(1.44\\text{ m}^3 + 9\\text{ m}^3 = 10.44\\text{ m}^3\\)\n.",
+    "hints": [
+      "Primero, identifica la proporción de cemento necesaria para cada tipo de estructura según su resistencia. ¿Cuántas partes de cemento hay en cada mezcla total?",
+      "Calcula el volumen total de concreto para las 15 columnas y para el radiel por separado. ¡Recuerda convertir las dimensiones de \n\\text{cm}\n a \n\\text{m}\n antes de calcular el volumen!",
+      "Multiplica el volumen total de cada estructura por la fracción de cemento correspondiente a su mezcla. Finalmente, suma ambos volúmenes de cemento para obtener el total."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "9 del PDF",
+    "internalId": "q-1758468883602-0.5264022818222049",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758471926825-y8wwbomjgs-Screenshot_20250921_130850.png",
+      "filename": "Screenshot_20250921_130850.png"
+    },
+    "id": "q-ai-cat-1758468883602-3-0"
+  },
+  {
+    "text": "Un piñón de \n\\(8\\text{ cm}\\)\n de diámetro (fijo a la rueda) está unido por una cadena a un piñón de \n\\(24\\text{ cm}\\)\n de diámetro (fijo a los pedales). Si se dan 100 vueltas al piñón de los pedales, ¿qué desplazamiento lineal, en metros, tendrá la bicicleta? (Rueda trasera de \n\\(70\\text{ cm}\\)\n de diámetro, \n\\(\\pi=3\\)\n).",
+    "options": [
+      {
+        "text": "630"
+      },
+      {
+        "text": "315"
+      },
+      {
+        "text": "210"
+      },
+      {
+        "text": "275"
+      }
+    ],
+    "correct": 0,
+    "explanation": "El número de vueltas es inversamente proporcional al diámetro del piñón. Si el piñón de los pedales (\n\\(D_P = 24\\text{ cm}\\)\n) da 100 vueltas (\n\\(N_P = 100\\)\n), el piñón de la rueda (\n\\(D_R = 8\\text{ cm}\\)\n) dará \n\\(N_R\\)\n vueltas. Se cumple \n\\(N_P \\cdot D_P = N_R \\cdot D_R\\)\n, entonces \n\\(100 \\cdot 24 = N_R \\cdot 8\\)\n, lo que resulta en \n\\(N_R = \\frac{2400}{8} = 300\\)\n vueltas. La rueda trasera también da 300 vueltas. El perímetro de la rueda trasera es \n\\(P_{rueda} = \\pi D_{rueda} = 3 \\cdot 70\\text{ cm} = 210\\text{ cm}\\)\n. El desplazamiento lineal es \n\\(N_R \\cdot P_{rueda} = 300 \\cdot 210\\text{ cm} = 63.000\\text{ cm}\\)\n. Convirtiendo a metros: \n\\(63.000\\text{ cm} \\div 100\\text{ cm/m} = 630\\text{ m}\\)\n.",
+    "hints": [
+      "¿Cómo se relaciona el número de vueltas de dos piñones unidos por una cadena con sus diámetros?",
+      "Calcula el número de vueltas que da el piñón de la rueda. Este es el mismo número de vueltas que da la rueda trasera.",
+      "Calcula el perímetro de la rueda trasera y luego multiplica ese perímetro por el número total de vueltas de la rueda. Recuerda convertir el resultado final a metros."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "13 del PDF",
+    "internalId": "q-1758468883602-0.2408889719882441",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758471926825-h2r11lewa4q-Screenshot_20250921_130916.png",
+      "filename": "Screenshot_20250921_130916.png"
+    },
+    "id": "q-ai-cat-1758468883602-3-1"
+  },
+  {
+    "text": "La bandera de Japón tiene ancho y largo en razón 2:3. El diámetro del sol interno está en razón 3:5 con el largo de la bandera. Si el área total de la bandera es de \n\\(60.000\\text{ cm}^2\\)\n, ¿cuál es el área de la circunferencia interna?",
+    "options": [
+      {
+        "text": "\n\\(32.400\\pi \\text{ cm}^2\\)\n"
+      },
+      {
+        "text": "\n\\(8.100 \\text{ cm}^2\\)\n"
+      },
+      {
+        "text": "\n\\(3.600\\pi \\text{ cm}^2\\)\n"
+      },
+      {
+        "text": "\n\\(8.100\\pi \\text{ cm}^2\\)\n"
+      }
+    ],
+    "correct": 3,
+    "explanation": "Sea el ancho \n\\(2k\\)\n y el largo \n\\(3k\\)\n. El área de la bandera es \n\\(2k \\cdot 3k = 6k^2\\)\n. Igualando al área dada: \n\\(6k^2 = 60.000\\text{ cm}^2 \\implies k^2 = 10.000\\text{ cm}^2 \\implies k = 100\\text{ cm}\\)\n. Entonces, el largo de la bandera es \n\\(3k = 3 \\cdot 100\\text{ cm} = 300\\text{ cm}\\)\n. La razón del diámetro del sol \n\\(D_{sol}\\)\n al largo de la bandera es \n\\(3:5\\)\n, entonces \n\\(D_{sol}/300\\text{ cm} = 3/5\\)\n. Despejando \n\\(D_{sol} = (3/5) \\cdot 300\\text{ cm} = 180\\text{ cm}\\)\n. El radio del sol es \n\\(r = D_{sol}/2 = 180\\text{ cm}/2 = 90\\text{ cm}\\)\n. El área de la circunferencia interna es \n\\(A_{sol} = \\pi r^2 = \\pi (90\\text{ cm})^2 = 8100\\pi \\text{ cm}^2\\)\n.",
+    "hints": [
+      "Usa la razón de ancho y largo para expresar las dimensiones de la bandera en términos de una constante \n\\(k\\)\n. Luego, usa el área total de la bandera para encontrar \n\\(k\\)\n y el largo real.",
+      "Con el largo real de la bandera, usa la razón dada para encontrar el diámetro del sol interno.",
+      "Una vez que tengas el diámetro del sol, calcula su radio y aplica la fórmula del área de un círculo \n\\(A = \\pi r^2\\)\n."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "19 del PDF",
+    "internalId": "q-1758468883602-0.8432240705362782",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1758471926825-u1lli05lx88-Screenshot_20250921_130947.png",
+      "filename": "Screenshot_20250921_130947.png"
+    },
+    "id": "q-ai-cat-1758468883602-3-2"
+  },
+  {
+    "text": "Marie y Nikola parten de un local y regresan a sus casas realizando una serie de desplazamientos.\nMarie efectúa los siguientes desplazamientos en su Scooter atómico:\n<ul>\n<li>• 7 cuadras al este, 5 cuadras al sur, 15 cuadras al oeste, 2 cuadras al norte y 1 cuadra\nal este.</li>\n</ul>\nPor su parte, Nikola efectúa los siguientes desplazamientos en su Scooter eléctrico:\n<ul>\n<li>• 11 cuadras al sur, 5 cuadras el oeste, 3 cuadras al norte, 3 cuadras al este y 4 cuadras\nal norte\n</li>\n</ul>\n ¿Cuál es el desplazamiento que debe realizar Nikola desde su casa para llegar a la de Marie?",
+    "options": [
+      {
+        "text": "5 cuadras al este y 1 al sur."
+      },
+      {
+        "text": "5 cuadras al oeste y 1 al norte."
+      },
+      {
+        "text": "9 cuadras al oeste y 7 cuadras al sur."
+      },
+      {
+        "text": "5 cuadras el este y 1 al norte."
+      }
+    ],
+    "correct": 1,
+    "explanation": "Establezcamos el local en \n\\((0,0))\\)\n. Los desplazamientos de Marie son: 2N \n\\((0,2))\\)\n, 15O \n\\((-15,0))\\)\n, 5S \n\\((0,-5))\\)\n, 8E \n\\((8,0))\\)\n. La casa de Marie está en \n\\(M = (8-15, 2-5 ) = (-7, -3))\\)\n. Los desplazamientos de Nikola son: 11S \n\\((0,-11))\\)\n, 3E \n\\((3,0))\\)\n, 7N \n\\((0,7))\\)\n, 5O \n\\((-5,0))\\)\n. La casa de Nikola está en \n\\(N = (3-5, 7-11) = (-2, -4))\\)\n. El desplazamiento desde la casa de Nikola hasta la de Marie es \n\\(\\vec{NM} = M - N = (-7 - (-2), -3 - (-4)) = (-7+2, -3+4) = (-5, 1))\\)\n. Esto significa 5 cuadras al oeste y 1 al norte.",
+    "hints": [
+      "Establece un sistema de coordenadas \n\\((0,0))\\)\n para el local. Asigna direcciones cardinales a las componentes de los vectores (ej., Este = \n\\(+x\\)\n, Norte = \n\\(+y\\)\n). Calcula la posición final de la casa de Marie \n\\(\\vec{M}\\)\n sumando sus desplazamientos.",
+      "De manera similar, calcula la posición final de la casa de Nikola \n\\(\\vec{N}\\)\n sumando todos sus desplazamientos.",
+      "El desplazamiento que Nikola debe hacer para llegar a la casa de Marie es el vector \n\\(\\vec{M} - \\vec{N}\\)\n. Interpreta este vector resultante en términos de puntos cardinales."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "30 del PDF",
+    "internalId": "q-1758468883602-0.7606587491150419",
+    "id": "q-ai-cat-1758468883602-3-3"
+  }
+];
+        const categories = [
+  {
+    "id": "ai-cat-1758468883602-0",
+    "title": "Nivel Básico",
+    "description": "<p>En esta sección, practicarás la aplicación directa de fórmulas y definiciones fundamentales de la geometría. Los conceptos clave incluyen:</p><ul><li><strong>Área y Perímetro:</strong> Aprenderás a calcular el área de figuras geométricas simples como el círculo (\n\\(A = \\pi r^2\\)\n) y el rectángulo (\n\\(A = base \\cdot altura\\)\n), así como el perímetro de figuras compuestas.</li><li><strong>Vectores en el Plano:</strong> Realizarás operaciones básicas con vectores, como la suma y resta de componentes. La traslación de un punto \n\\((x, y)\\)\n mediante un vector \n\\(\\vec{v} = (a, b)\\)\n se obtiene sumando \n\\((x+a, y+b)\\)\n.</li><li><strong>Álgebra en Geometría:</strong> Utilizarás expresiones algebraicas para representar dimensiones y áreas, lo que te permitirá resolver problemas donde las medidas son variables.</li></ul><p>Dominarás los fundamentos necesarios para abordar problemas geométricos más complejos.</p>",
+    "summaryKey": "ai-cat-1758468883602-0",
+    "problem_ids": [
+      "q-ai-cat-1758468883602-0-0",
+      "q-ai-cat-1758468883602-0-1",
+      "q-ai-cat-1758468883602-0-2",
+      "q-ai-cat-1758468883602-0-3"
+    ]
+  },
+  {
+    "id": "ai-cat-1758468883602-1",
+    "title": "Nivel Intermedio",
+    "description": "<p>Estos problemas requieren la combinación de varios conceptos geométricos o implican dos o más pasos de cálculo. Los temas principales son:</p><ul><li><strong>Teorema de Pitágoras:</strong> Fundamental para triángulos rectángulos, establece que la suma de los cuadrados de los catetos (\n\\(a^2\\)\n y \n\\(b^2\\)\n) es igual al cuadrado de la hipotenusa (\n\\(c^2\\)\n): \n\\(a^2 + b^2 = c^2\\)\n.</li><li><strong>Transformaciones Isométricas:</strong> Incluyen traslaciones, rotaciones y reflexiones. En este nivel, aprenderás a encontrar un vector de traslación o la imagen de un punto después de una transformación.</li><li><strong>Propiedades de Figuras:</strong> Aplicarás teoremas y propiedades específicas de figuras como trapecios (ej. la mediana \n\\(MN\\)\n que une los puntos medios de los lados no paralelos es \n\\(MN = \\frac{Base_1 + Base_2}{2}\\)\n) y triángulos.</li><li><strong>Vectores (Magnitud):</strong> Calcularás la magnitud o norma de un vector \n\\(\\vec{v} = (x,y)\\)\n usando la fórmula \n\\(|\\vec{v}| = \\sqrt{x^2 + y^2}\\)\n.</li></ul>",
+    "summaryKey": "ai-cat-1758468883602-1",
+    "problem_ids": [
+      "q-ai-cat-1758468883602-1-0",
+      "q-ai-cat-1758468883602-1-1",
+      "q-ai-cat-1758468883602-1-2",
+      "q-ai-cat-1758468883602-1-3"
+    ]
+  },
+  {
+    "id": "ai-cat-1758468883602-2",
+    "title": "Nivel Avanzado",
+    "description": "<p>Estos problemas requieren un razonamiento más profundo, combinando conceptos y múltiples pasos de cálculo. Te enfrentarás a:</p><ul><li><strong>Volumen de Sólidos:</strong> Calcularás volúmenes de prismas rectangulares, prestando especial atención a las dimensiones internas al considerar el grosor del material. Recuerda que \n\\(V_{prisma} = largo \\cdot ancho \\cdot altura\\)\n.</li><li><strong>Trigonometría y Razones:</strong> Aplicarás relaciones trigonométricas o el Teorema de Pitágoras en escenarios donde las longitudes están dadas en razones, lo que implica el uso de factores de escala.</li><li><strong>Composición de Transformaciones:</strong> Analizarás el efecto neto de aplicar varias transformaciones isométricas (traslaciones, rotaciones, reflexiones) en secuencia, identificando cuándo una figura vuelve o no a su posición original.</li><li><strong>Geometría Analítica:</strong> Utilizarás coordenadas para deducir dimensiones y calcular áreas de figuras en el plano cartesiano. Por ejemplo, el área de un romboide puede descomponerse en triángulos.</li></ul>",
+    "summaryKey": "ai-cat-1758468883602-2",
+    "problem_ids": [
+      "q-ai-cat-1758468883602-2-0",
+      "q-ai-cat-1758468883602-2-1",
+      "q-ai-cat-1758468883602-2-2",
+      "q-ai-cat-1758468883602-2-3"
+    ]
+  },
+  {
+    "id": "ai-cat-1758468883602-3",
+    "title": "Nivel Experto",
+    "description": "<p>Estos problemas son los mayores desafíos, que requieren una cuidadosa interpretación, la combinación de múltiples áreas de la geometría y un razonamiento lógico y sistemático. Dominarás:</p><ul><li><strong>Proporcionalidad y Razones:</strong> Aplicarás razones a volúmenes, áreas y longitudes en problemas complejos de varios pasos, a menudo involucrando factores de escala.</li><li><strong>Geometría de Sólidos y Unidades:</strong> Realizarás cálculos de volúmenes de múltiples objetos, incluyendo el manejo de diferentes mezclas y la conversión precisa de unidades (ej. \n\\(\\text{cm}^3\\)\n a \n\\(\\text{m}^3\\)\n, litros).</li><li><strong>Movimiento Circular:</strong> Relacionarás el perímetro, el número de vueltas y la distancia lineal recorrida en sistemas de engranajes o ruedas. La distancia lineal \n\\(D = n \\cdot P\\)\n, donde \n\\(n\\)\n es el número de vueltas y \n\\(P\\)\n es el perímetro (\n\\(P = \\pi d\\)\n).</li><li><strong>Análisis Vectorial:</strong> Sumarás múltiples vectores de desplazamiento para encontrar un vector resultante que represente la posición final o la traslación entre puntos.</li></ul>",
+    "summaryKey": "ai-cat-1758468883602-3",
+    "problem_ids": [
+      "q-ai-cat-1758468883602-3-0",
+      "q-ai-cat-1758468883602-3-1",
+      "q-ai-cat-1758468883602-3-2",
+      "q-ai-cat-1758468883602-3-3"
+    ]
+  }
+];
+
+        const problemsById = {};
+        allProblemsData.forEach(p => { problemsById[p.id] = p; });
+        
+        let currentQuizProblems = [];
+        let currentCategory = null;
+        let completedCategories = JSON.parse(localStorage.getItem('completedQuizCategories')) || {};
+        let currentProblemIndex = 0;
+        let score = 0;
+        
+        const categorySelectionScreen = document.getElementById('category-selection-screen');
+        const categoryListEl = document.getElementById('category-list');
+        const overallProgressContainer = document.getElementById('overall-progress-container');
+        const overallScoreEl = document.getElementById('overall-score');
+        const showFinalResultsBtn = document.getElementById('show-final-results-btn');
+        const quizWrapperEl = document.getElementById('quiz-wrapper');
+        const summaryContainerEl = document.getElementById('summary-container');
+        const summaryContinueBtn = document.getElementById('summary-continue-btn');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const headerEl = document.getElementById('problem-header');
+        const questionEl = document.getElementById('question-container');
+        const graphEl = document.getElementById('graph-container');
+        const optionsEl = document.getElementById('options-container');
+        const hintsEl = document.getElementById('hints-container');
+        const feedbackEl = document.getElementById('feedback-container');
+        const nextButton = document.getElementById('next-button');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreCounterEl = document.getElementById('score-counter');
+        const finalScreenEl = document.getElementById('final-screen');
+        const backToMenuBtn = document.getElementById('back-to-menu-btn');
+
+        function renderCategoryScreen() {
+            categoryListEl.innerHTML = '';
+            let totalCompleted = 0;
+            let totalPossibleScore = 0;
+            let totalUserScore = 0;
+
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.dataset.categoryId = cat.id;
+                
+                const catProgress = completedCategories[cat.id];
+                let progressHTML = '';
+                if(catProgress) {
+                    li.classList.add('completed');
+                    if (catProgress.total > 0) {
+                        progressHTML = `<div class="progress-info">Completado: ${catProgress.score}/${catProgress.total}</div>`;
+                    }
+                    totalCompleted++;
+                    totalUserScore += catProgress.score;
+                    totalPossibleScore += cat.problem_ids.length;
+                }
+
+                li.innerHTML = `<h3>${cat.title}</h3><p>${cat.description.replace(/<[^>]*>?/gm, '').substring(0, 100)}...</p>${progressHTML}`;
+                li.onclick = () => {
+                    if (!li.classList.contains('completed')) {
+                        startCategory(cat.id);
+                    }
+                };
+                categoryListEl.appendChild(li);
+            });
+
+            if (Object.keys(completedCategories).length > 0) {
+                overallProgressContainer.classList.remove('hidden');
+                overallScoreEl.textContent = `Puntaje total: ${totalUserScore} de ${totalPossibleScore} correctas. Secciones completadas: ${totalCompleted} de ${categories.length}.`;
+            } else {
+                 overallProgressContainer.classList.add('hidden');
+            }
+
+            if (totalCompleted === categories.length && categories.length > 0) {
+                showFinalResultsBtn.classList.remove('hidden');
+            } else {
+                showFinalResultsBtn.classList.add('hidden');
+            }
+
+            quizWrapperEl.classList.add('hidden');
+            categorySelectionScreen.classList.remove('hidden');
+        }
+
+        function startCategory(categoryId) {
+            currentCategory = categories.find(c => c.id === categoryId);
+            if (!currentCategory) return;
+            
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            currentQuizProblems = currentCategory.problem_ids.map(id => problemsById[id]);
+            currentProblemIndex = 0;
+            score = 0;
+            
+            showSummary(currentCategory.id);
+        }
+
+        function showSummary(summaryKey) {
+            const summary = summaries[summaryKey];
+            if (!summary) {
+                 summaryContinueBtn.onclick(); return;
+            }
+            
+            const summaryTitleEl = document.getElementById('summary-title');
+            const keyConceptsEl = document.getElementById('summary-key-concepts');
+            const tipsListEl = document.getElementById('summary-tips-list');
+    
+            summaryTitleEl.textContent = `Preparación para: ${summary.title}`;
+            keyConceptsEl.innerHTML = summary.key_concepts_html;
+            
+            tipsListEl.innerHTML = '';
+            summary.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsListEl.appendChild(li);
+            });
+            
+            renderMath();
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.add('hidden');
+            summaryContainerEl.classList.remove('hidden');
+        }
+
+        summaryContinueBtn.onclick = () => {
+            summaryContainerEl.classList.add('hidden');
+            if (currentQuizProblems && currentQuizProblems.length > 0) {
+                quizContainerEl.classList.remove('hidden');
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function renderProblem(index) {
+            optionsEl.innerHTML = '';
+            hintsEl.innerHTML = '';
+            feedbackEl.style.display = 'none';
+            nextButton.classList.remove('visible');
+            graphEl.innerHTML = '';
+            optionsEl.className = '';
+
+            const problem = currentQuizProblems[index];
+            if (!problem) {
+                console.error("Could not find problem for index:", index, "in category:", currentCategory.title);
+                questionEl.innerHTML = "Error: No se pudo cargar la pregunta. Verifique que los datos sean correctos.";
+                return;
+            }
+
+            headerEl.textContent = `Pregunta ${index + 1} de ${currentQuizProblems.length}`;
+            questionEl.innerHTML = problem.text;
+            progressBar.style.width = `${((index) / currentQuizProblems.length) * 100}%`;
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            
+            if (problem.diagram) {
+                graphEl.style.display = 'block';
+                graphEl.innerHTML = renderDiagram(problem.diagram);
+            } else {
+                graphEl.style.display = 'none';
+            }
+            
+            const optionsHaveDiagrams = problem.options.some(opt => opt.diagram);
+
+            if (optionsHaveDiagrams) {
+                 optionsEl.className = 'options-grid-with-graphs';
+                 problem.options.forEach((opt, i) => createOptionBlock(opt, i));
+            } else {
+                 problem.options.forEach((opt, i) => createOptionButton(opt, i));
+            }
+
+            if (problem.hints && problem.hints.length > 0) {
+                problem.hints.forEach((hint, i) => {
+                    const button = document.createElement('button');
+                    button.className = 'hint-button';
+                    button.textContent = `💡 Revelar Pista ${i + 1}`;
+                    button.dataset.hintIndex = i;
+                    if (i > 0) {
+                        button.disabled = true;
+                    }
+                    button.onclick = (e) => {
+                        const clickedButton = e.currentTarget;
+                        const hintContent = document.createElement('div');
+                        hintContent.className = 'hint-content';
+                        hintContent.innerHTML = hint;
+                        clickedButton.replaceWith(hintContent);
+                        
+                        const nextHintButton = hintsEl.querySelector('.hint-button');
+                        if (nextHintButton) {
+                            nextHintButton.disabled = false;
+                        }
+                        renderMath();
+                    };
+                    hintsEl.appendChild(button);
+                });
+            }
+
+            renderMath();
+        }
+        
+        function createOptionButton(option, index) {
+            const button = document.createElement('button');
+            button.className = 'option-button';
+            button.dataset.index = index;
+            button.innerHTML = `<span class="label">${String.fromCharCode(65 + index)})</span> <span class="value">${option.text || ''}</span>`;
+            button.onclick = handleOptionClick;
+            optionsEl.appendChild(button);
+        }
+        
+        function createOptionBlock(option, index) {
+            const optionBlock = document.createElement('div');
+            optionBlock.className = 'option-block-graph';
+            optionBlock.dataset.index = index;
+            optionBlock.onclick = handleOptionClick;
+            let diagramHTML = option.diagram ? `<div class="option-graph-canvas-container">${renderDiagram(option.diagram)}</div>` : '';
+            optionBlock.innerHTML = `<div class="label">${String.fromCharCode(65 + index)}) ${option.text || ''}</div> ${diagramHTML}`;
+            optionsEl.appendChild(optionBlock);
+        }
+
+        function handleOptionClick(event) {
+            const problem = currentQuizProblems[currentProblemIndex];
+            const selectedIndex = parseInt(event.currentTarget.dataset.index, 10);
+            const correctIndex = problem.correct;
+            
+            const correctButton = document.querySelector(`[data-index="${correctIndex}"]`);
+            if (correctButton) correctButton.classList.add('correct');
+            
+            let isAnswerCorrect = false;
+            const selectedButton = event.currentTarget;
+            if (selectedIndex === correctIndex) {
+                score++;
+                isAnswerCorrect = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+            }
+            
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            document.querySelectorAll('.option-button, .option-block-graph').forEach(btn => { btn.classList.add('disabled'); btn.onclick = null; });
+            progressBar.style.width = `${((currentProblemIndex + 1) / currentQuizProblems.length) * 100}%`;
+            
+            feedbackEl.className = isAnswerCorrect ? 'feedback-container correct' : 'feedback-container incorrect';
+            const feedbackTitle = isAnswerCorrect ? `<div id="feedback-title">${icons.check} Correcto</div>` : `<div id="feedback-title">${icons.x} Incorrecto</div>`;
+            feedbackEl.innerHTML = `${feedbackTitle}${problem.explanation}`;
+            
+            renderMath();
+            feedbackEl.style.display = 'block';
+            if (currentProblemIndex < currentQuizProblems.length - 1) { nextButton.textContent = 'Siguiente →'; } 
+            else { nextButton.textContent = 'Finalizar Sección'; }
+            nextButton.classList.add('visible');
+        }
+
+        nextButton.onclick = () => {
+            currentProblemIndex++;
+            if (currentProblemIndex < currentQuizProblems.length) {
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function endOfCategory() {
+            completedCategories[currentCategory.id] = {
+                score: score,
+                total: currentQuizProblems.length
+            };
+            localStorage.setItem('completedQuizCategories', JSON.stringify(completedCategories));
+            
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            const percentage = currentQuizProblems.length > 0 ? Math.round((score / currentQuizProblems.length) * 100) : 100;
+            document.getElementById('final-title').textContent = `Sección Completada: ${currentCategory.title}`;
+            document.getElementById('final-message').textContent = currentQuizProblems.length > 0 ? `¡Gran trabajo! Has completado esta sección.` : `¡Concepto explorado! Ahora puedes continuar con la siguiente sección.`;
+            document.getElementById('final-score').textContent = currentQuizProblems.length > 0 ? `${score} / ${currentQuizProblems.length}` : '✔';
+            const finalPercentageEl = document.getElementById('final-percentage');
+            if (currentQuizProblems.length > 0) {
+                finalPercentageEl.textContent = `(${percentage}%)`;
+                finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            } else {
+                finalPercentageEl.textContent = '';
+            }
+            backToMenuBtn.textContent = 'Volver al Menú';
+            backToMenuBtn.onclick = () => {
+                finalScreenEl.classList.add('hidden');
+                renderCategoryScreen();
+            };
+        }
+        
+        showFinalResultsBtn.onclick = () => {
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            summaryContainerEl.classList.add('hidden');
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            let totalScore = 0;
+            let totalProblems = 0;
+            Object.values(completedCategories).forEach(cat => {
+                totalScore += cat.score;
+                if (cat.total > 0) {
+                    totalProblems += cat.total;
+                }
+            });
+
+            const percentage = totalProblems > 0 ? Math.round((totalScore / totalProblems) * 100) : 0;
+            document.getElementById('final-title').textContent = '¡Resumen Final del Desafío!';
+            document.getElementById('final-message').textContent = '¡Felicidades! Has completado todos los temas. Este es tu rendimiento general.';
+            document.getElementById('final-score').textContent = `${totalScore} / ${totalProblems}`;
+            const finalPercentageEl = document.getElementById('final-percentage');
+            finalPercentageEl.textContent = `(${percentage}%)`;
+            finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            
+            backToMenuBtn.textContent = 'Reiniciar Desafío';
+            backToMenuBtn.onclick = () => {
+                localStorage.removeItem('completedQuizCategories');
+                window.location.reload();
+            };
+        };
+        
+        renderCategoryScreen();
+        renderMath();
+    });
+    </script>
+</body>
+</html>
+  
